@@ -494,7 +494,7 @@ typedef struct
 {
     UINT channel[MAX_CHANNELS]; /**< List of channels corresponding to the maximum transmit power levels. */
     UINT maxTransmitPower[MAX_CHANNELS]; /**< List of maximum transmit power levels supported. */
-    UINT numberOfElements;                                     /**< The number of valid elements in `maxTransmitPower`. */
+    UINT numberOfElements;                                     /**< The number of valid elements in `maxTransmitPower`. unit : dBm */
 } __attribute__((packed)) wifi_radio_MaxTrasmitPower_list_t;
 
 
