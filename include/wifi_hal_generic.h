@@ -487,6 +487,17 @@ typedef struct
     UINT numberOfElements;                                         /**< The number of valid elements in `transmitPowerSupported`. */
 } __attribute__((packed)) wifi_radio_trasmitPowerSupported_list_t;
 
+/**
+ * @brief Radio maximum transmit power list.
+ */
+typedef struct
+{
+    UINT channel[MAX_CHANNELS]; /**< List of channels corresponding to the maximum transmit power levels. */
+    UINT maxTransmitPower[MAX_CHANNELS]; /**< List of maximum transmit power levels supported in dBm  */
+    UINT numberOfElements; /**< The number of valid elements in `maxTransmitPower`. */
+} __attribute__((packed)) wifi_radio_MaxTrasmitPower_list_t;
+
+
 #ifdef WIFI_HAL_RSN_SELECTOR
 #undef WIFI_HAL_RSN_SELECTOR
 #endif
@@ -891,6 +902,7 @@ typedef struct
     UINT maxBitRate[MAX_NUM_FREQ_BAND]; /**< The maximum PHY bit rate supported for each frequency band supported. */
     UINT supportedBitRate[MAX_NUM_FREQ_BAND]; /**< The supported data transmit rates in Mbps for each frequency band supported. It uses bitmask to return multiple bitrates and wifi_bitrate_t has the definition of valid values. */
     wifi_radio_trasmitPowerSupported_list_t transmitPowerSupported_list[MAX_NUM_FREQ_BAND]; /**< List of transmit power supported for each frequency band supported. */
+    wifi_radio_MaxTrasmitPower_list_t maxTransmitPowerList[MAX_NUM_FREQ_BAND]; /**< List of maximum transmit power supported for each frequency band supported. */
     BOOL autoChannelSupported; /**< True if auto channel is supported. */
     BOOL DCSSupported; /**< True if DCS is supported. */
     BOOL zeroDFSSupported; /**< True if Zero DFS is supported. Zero DFS (also known as Background CAC) allows the Wi-Fi stack to continue operation on the main channel and at the same time run background CAC. */
