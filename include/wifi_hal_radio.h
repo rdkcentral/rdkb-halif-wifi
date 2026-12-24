@@ -190,6 +190,9 @@ typedef struct
     wifi_channels_list_per_bandwidth_t  channels_per_bandwidth[MAX_NUM_CHANNELBANDWIDTH_SUPPORTED]; /**< All the channel list for a particular channel bandwidth */
     UINT numOperatingClasses; /**< Number of valid operating classes in the array operatingClasses */
     wifi_operating_classes_t operatingClasses[MAXNUMOPERCLASSESPERBAND]; /**< Array of supported Operating classes as per Data elements Schema */
+    BOOL npca_enable; /**< Whether Non-Primary Channel Access (802.11bn) is enabled. */
+    UINT npca_channel; /**< NPCA primary channel (0-255); zero when disabled. */
+    UINT npca_bitmap; /**< NPCA puncturing bitmap (0-65535); zero when disabled. */
 } __attribute__((packed)) wifi_radio_operationParam_t;
 
 /**
