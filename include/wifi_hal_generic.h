@@ -20,6 +20,24 @@
 /**********************************************************************
     Notes:
 
+    What is new for 3.0.9
+
+      1. Removed config-derived AL MAC handling so EasyMesh can initialize the AL MAC through AL SAP.
+      2. Added Wi-Fi 7 MLD information for station devices.
+      3. Added maximum transmit power information to the radio capabilities structure.
+
+    What is new for 3.0.8
+
+      1. Added QCA platform bring-up and interface offload capability support.
+      2. Added Wi-Fi 7 MLO definitions, station capabilities, and link information.
+      3. Added EAPOL key callback support to the HAL interface.
+      4. Added radio channel-scan capabilities, operating-class channel lists, and
+         802.11bn variant support.
+      5. Added BSS load telemetry and unassociated station link metrics.
+      6. Added WPS-based extender onboarding with Multi-AP backhaul credentials.
+      7. Added station power-save mode and sleep-time reporting.
+      8. Increased the channel-report capacity for 6 GHz beacon requests.
+
     What is new for 3.0.7
 
       1. Added cli_capableNumSpatialStreams field to wifi_associated_dev3_t structure in wifi_hal_generic.h file.
@@ -193,10 +211,10 @@ extern "C"{
 #define RESTORE_CNFG_FILE_NAME "/data/.nvram_restore_cfg.txt"  /**< Restore configuration file name. */
 #define NVRAM_LINE_MAX (1024)  /**< Maximum length of an NVRAM line. */
 
-// Defines for HAL version 3.0.8
+// Defines for HAL version 3.0.9
 #define WIFI_HAL_MAJOR_VERSION 3        /**< Wi-Fi HAL major version. */
 #define WIFI_HAL_MINOR_VERSION 0        /**< Wi-Fi HAL minor version. */
-#define WIFI_HAL_MAINTENANCE_VERSION 8  /**< Wi-Fi HAL maintenance version. */
+#define WIFI_HAL_MAINTENANCE_VERSION 9  /**< Wi-Fi HAL maintenance version. */
 
 #define WIFI_HAL_VERSION \
     (WIFI_HAL_MAJOR_VERSION * 1000 + WIFI_HAL_MINOR_VERSION * 10 + WIFI_HAL_MAINTENANCE_VERSION) /**< Wi-Fi HAL version. */
