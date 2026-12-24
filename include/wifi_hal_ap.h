@@ -3187,13 +3187,31 @@ typedef struct
 } __attribute__((packed)) wifi_mld_common_info_t;
 
 /**
+ * @brief Per-link MLD information of a station (Wi-Fi 7 MLO).
+ */
+typedef struct
+{
+    UINT radio_index;            /**< Radio index on which this link operates. */
+    UINT link_id;                /**< MLO link ID. */
+    BOOL is_assoc_link;          /**< TRUE for the association (setup) link, FALSE for an affiliated link. */
+    BOOL is_active;              /**< TRUE if the link is currently up. */
+    mac_address_t sta_link_addr; /**< Station MAC address on this link. */
+    mac_address_t ap_link_addr;  /**< Peer AP MAC address on this link. */
+    UINT channel;                /**< Channel on which this link operates. */
+    UINT channelWidth;           /**< Channel width of this link. */
+    UINT op_class;               /**< Operating class of this link. */
+} __attribute__((packed)) wifi_mld_link_info_t;
+
+/**
  * @brief MLD information for a station.
  */
 typedef struct
 {
-    mac_address_t local_addr; /**< Local MAC address. */
-    mac_address_t peer_addr;  /**< Peer MAC address. */
-    wifi_mld_common_info_t common_info; /**< Common MLD information. */
+    mac_address_t local_addr;                   /**< Station MLD MAC address (BSTA MLD). */
+    mac_address_t peer_addr;                    /**< Peer AP MLD MAC address. */
+    wifi_mld_common_info_t common_info;         /**< Common MLD information. */
+    UINT num_links;                             /**< Number of valid entries in links[]. */
+    wifi_mld_link_info_t links[MAX_NUM_RADIOS]; /**< Per-link information; only the first num_links entries are valid. */
 } __attribute__((packed)) wifi_mld_info_sta_t;
 
 /**
