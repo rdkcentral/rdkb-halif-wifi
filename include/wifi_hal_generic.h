@@ -20,6 +20,24 @@
 /**********************************************************************
     Notes:
 
+    What is new for 3.0.9
+
+      1. Removed config-derived AL MAC handling so EasyMesh can initialize the AL MAC through AL SAP.
+      2. Added Wi-Fi 7 MLD information for station devices.
+      3. Added maximum transmit power information to the radio capabilities structure.
+
+    What is new for 3.0.8
+
+      1. Added QCA platform bring-up and interface offload capability support.
+      2. Added Wi-Fi 7 MLO definitions, station capabilities, and link information.
+      3. Added EAPOL key callback support to the HAL interface.
+      4. Added radio channel-scan capabilities, operating-class channel lists, and
+         802.11bn variant support.
+      5. Added BSS load telemetry and unassociated station link metrics.
+      6. Added WPS-based extender onboarding with Multi-AP backhaul credentials.
+      7. Added station power-save mode and sleep-time reporting.
+      8. Increased the channel-report capacity for 6 GHz beacon requests.
+
     What is new for 3.0.7
 
       1. Added cli_capableNumSpatialStreams field to wifi_associated_dev3_t structure in wifi_hal_generic.h file.
@@ -193,10 +211,10 @@ extern "C"{
 #define RESTORE_CNFG_FILE_NAME "/data/.nvram_restore_cfg.txt"  /**< Restore configuration file name. */
 #define NVRAM_LINE_MAX (1024)  /**< Maximum length of an NVRAM line. */
 
-// Defines for HAL version 3.0.8
+// Defines for HAL version 3.0.9
 #define WIFI_HAL_MAJOR_VERSION 3        /**< Wi-Fi HAL major version. */
 #define WIFI_HAL_MINOR_VERSION 0        /**< Wi-Fi HAL minor version. */
-#define WIFI_HAL_MAINTENANCE_VERSION 8  /**< Wi-Fi HAL maintenance version. */
+#define WIFI_HAL_MAINTENANCE_VERSION 9  /**< Wi-Fi HAL maintenance version. */
 
 #define WIFI_HAL_VERSION \
     (WIFI_HAL_MAJOR_VERSION * 1000 + WIFI_HAL_MINOR_VERSION * 10 + WIFI_HAL_MAINTENANCE_VERSION) /**< Wi-Fi HAL version. */
@@ -486,6 +504,17 @@ typedef struct
     UINT transmitPowerSupported[MAXNUMBEROFTRANSMIPOWERSUPPORTED]; /**< List of transmit power levels supported. */
     UINT numberOfElements;                                         /**< The number of valid elements in `transmitPowerSupported`. */
 } __attribute__((packed)) wifi_radio_trasmitPowerSupported_list_t;
+
+/**
+ * @brief Radio maximum transmit power list.
+ */
+typedef struct
+{
+    UINT channel[MAX_CHANNELS]; /**< List of channels corresponding to the maximum transmit power levels. */
+    UINT maxTransmitPower[MAX_CHANNELS]; /**< List of maximum transmit power levels supported in dBm  */
+    UINT numberOfElements; /**< The number of valid elements in `maxTransmitPower`. */
+} __attribute__((packed)) wifi_radio_MaxTrasmitPower_list_t;
+
 
 #ifdef WIFI_HAL_RSN_SELECTOR
 #undef WIFI_HAL_RSN_SELECTOR
@@ -891,6 +920,7 @@ typedef struct
     UINT maxBitRate[MAX_NUM_FREQ_BAND]; /**< The maximum PHY bit rate supported for each frequency band supported. */
     UINT supportedBitRate[MAX_NUM_FREQ_BAND]; /**< The supported data transmit rates in Mbps for each frequency band supported. It uses bitmask to return multiple bitrates and wifi_bitrate_t has the definition of valid values. */
     wifi_radio_trasmitPowerSupported_list_t transmitPowerSupported_list[MAX_NUM_FREQ_BAND]; /**< List of transmit power supported for each frequency band supported. */
+    wifi_radio_MaxTrasmitPower_list_t maxTransmitPowerList[MAX_NUM_FREQ_BAND]; /**< List of maximum transmit power supported for each frequency band supported. */
     BOOL autoChannelSupported; /**< True if auto channel is supported. */
     BOOL DCSSupported; /**< True if DCS is supported. */
     BOOL zeroDFSSupported; /**< True if Zero DFS is supported. Zero DFS (also known as Background CAC) allows the Wi-Fi stack to continue operation on the main channel and at the same time run background CAC. */
@@ -981,7 +1011,6 @@ typedef struct
     CHAR manufacturerModel[DEFAULT_DEVICE_FIELD_LEN]; /**< Device manufacturer model. */
     CHAR software_version[DEFAULT_DEVICE_FIELD_LEN]; /**< Device software version. */
     mac_address_t cm_mac; /**< Cable modem MAC address. */
-    mac_address_t al_1905_mac; /**< 802.11v AL MAC address. */
     int colocated_mode; /**< Easymesh agent mode based on controller configuration */
 } __attribute__((packed)) wifi_platform_property_t;
 
